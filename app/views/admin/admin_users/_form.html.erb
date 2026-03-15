@@ -1,0 +1,21 @@
+<div class="panel">
+  <h2 class="section-title"><%= @user.persisted? ? "Edit Admin User" : "Create Admin User" %></h2>
+
+  <% if @user.errors.any? %>
+    <div class="errors">
+      <strong>Admin user could not be saved.</strong>
+      <div><%= @user.errors.full_messages.to_sentence %></div>
+    </div>
+  <% end %>
+
+  <%= form_with model: [:admin, @user], url: @user.persisted? ? admin_admin_user_path(@user) : admin_admin_users_path, local: true do |form| %>
+    <div class="field"><%= form.label :email %><%= form.email_field :email %></div>
+    <div class="field">
+      <%= form.label :role %>
+      <%= form.select :role, [["Admin", "admin"], ["Sub-admin", "sub_admin"]] %>
+    </div>
+    <div class="field"><%= form.label :password %><%= form.password_field :password, autocomplete: "new-password" %></div>
+    <div class="field"><%= form.label :password_confirmation %><%= form.password_field :password_confirmation, autocomplete: "new-password" %></div>
+    <%= form.submit(@user.persisted? ? "Save" : "Create", class: "button") %>
+  <% end %>
+</div>

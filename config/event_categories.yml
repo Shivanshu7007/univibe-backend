@@ -1,0 +1,261 @@
+event_categories:
+  - category: music_and_dance
+    sub_categories:
+      - music
+      - live_music
+      - dj
+      - edm
+      - hip_hop
+      - rap
+      - classical_music
+      - instrumental
+      - band
+      - concert
+      - karaoke
+      - dance
+      - dance_battle
+      - dance_workshop
+      - street_dance
+      - bollywood_dance
+      - cultural_dance
+  - category: arts_and_performance
+    sub_categories:
+      - fashion
+      - fashion_show
+      - modeling
+      - cosplay
+      - theatre
+      - drama
+      - acting
+      - open_mic
+      - poetry
+      - poetry_slam
+      - storytelling
+      - art
+      - painting
+      - sketching
+      - photography
+      - film
+      - movie_screening
+      - cinema
+      - standup_comedy
+      - comedy
+      - improv
+      - talent_show
+      - talent
+      - performance
+      - showcase
+  - category: gaming_and_entertainment
+    sub_categories:
+      - gaming
+      - video_games
+      - esports
+      - lan_party
+      - mobile_gaming
+      - board_games
+      - puzzle_games
+      - treasure_hunt
+      - quiz
+      - trivia
+      - debate
+      - competition
+      - contest
+      - challenge
+      - awards
+  - category: technology_and_innovation
+    sub_categories:
+      - hackathon
+      - coding
+      - programming
+      - ai
+      - machine_learning
+      - robotics
+      - tech
+      - innovation
+      - innovation_lab
+      - maker_event
+      - science_event
+      - tech_demo
+  - category: business_and_startups
+    sub_categories:
+      - startup
+      - entrepreneurship
+      - business
+      - marketing
+      - finance
+      - case_study
+      - startup_pitch
+      - business_pitch
+  - category: career_and_professional
+    sub_categories:
+      - career
+      - networking
+      - internship
+      - placement
+      - resume
+      - networking_dinner
+      - professional_meetup
+      - industry_meetup
+      - career_fair
+      - job_fair
+      - guest_speaker
+      - industry_talk
+      - panel_discussion
+  - category: academic_and_learning
+    sub_categories:
+      - workshop
+      - seminar
+      - lecture
+      - conference
+      - research
+      - academic
+      - study_group
+      - library_meetup
+      - learning
+      - skill_building
+  - category: sports_and_fitness
+    sub_categories:
+      - sports
+      - cricket
+      - football
+      - basketball
+      - badminton
+      - table_tennis
+      - volleyball
+      - athletics
+      - marathon
+      - running
+      - fitness
+      - gym
+      - yoga
+      - meditation
+      - wellness
+  - category: travel_and_outdoor
+    sub_categories:
+      - outdoor
+      - travel
+      - road_trip
+      - camping
+      - trekking
+      - hiking
+      - adventure
+      - nature
+      - beach
+      - picnic
+      - outdoor_event
+  - category: food_and_hangouts
+    sub_categories:
+      - food
+      - street_food
+      - food_festival
+      - cafe
+      - coffee
+      - brunch
+      - dinner
+      - desserts
+      - baking
+      - cooking
+      - potluck
+      - hangout
+      - chill
+  - category: parties_and_nightlife
+    sub_categories:
+      - party
+      - house_party
+      - club_night
+      - after_party
+      - pool_party
+      - theme_party
+      - neon_party
+      - costume_party
+      - nightlife
+      - night_event
+  - category: social_and_meetups
+    sub_categories:
+      - social
+      - meetup
+      - community
+      - freshers
+      - college_mixer
+      - speed_friending
+      - friendship
+      - icebreaker
+      - games
+      - team_building
+      - group_activity
+      - community_circle
+  - category: dating_and_relationships
+    sub_categories:
+      - dating
+      - speed_dating
+      - blind_date
+      - singles
+      - couples
+      - romantic
+      - relationship
+      - valentine
+      - compatibility
+  - category: campus_and_student_life
+    sub_categories:
+      - campus
+      - college_fest
+      - cultural_fest
+      - festival
+      - campus_event
+      - student_union
+      - club_activity
+      - student_club
+      - orientation
+      - freshers_party
+      - farewell
+      - alumni
+      - mentorship
+  - category: creative_and_media
+    sub_categories:
+      - creative
+      - design
+      - uiux
+      - graphic_design
+      - content_creation
+      - blogging
+      - podcasting
+      - social_media
+      - influencer
+      - photowalk
+      - film_making
+      - video_creation
+      - creative_writing
+      - book_club
+      - reading
+      - language_exchange
+      - debating_society
+  - category: social_cause_and_volunteering
+    sub_categories:
+      - volunteering
+      - charity
+      - fundraising
+      - ngo
+      - community_service
+      - blood_donation
+      - environment
+      - tree_plantation
+      - clean_drive
+      - animal_welfare
+      - awareness
+      - social_cause
+  - category: personal_growth_and_wellbeing
+    sub_categories:
+      - leadership
+      - personal_growth
+      - self_development
+      - motivation
+      - mindfulness
+      - mental_health
+      - support_group
+  - category: event_format
+    sub_categories:
+      - fun
+      - relax
+      - weekend
+      - day_event
+      - indoor_event

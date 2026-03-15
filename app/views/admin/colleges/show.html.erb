@@ -1,0 +1,80 @@
+<div class="panel">
+  <div class="section-header">
+    <div>
+      <h2 class="section-title"><%= @college.name %> Lobby</h2>
+      <div class="section-copy">
+        <%= [@college.institution_type.presence || "College", @college.district_name, @college.state_name].compact_blank.join(" • ") %>
+      </div>
+    </div>
+    <div class="actions">
+      <%= link_to "Back to Colleges", admin_colleges_path, class: "button secondary" %>
+    </div>
+  </div>
+
+  <div class="stat-strip">
+    <div class="stat-chip">
+      <strong><%= @student_count %></strong>
+      <span>Total Onboarded Users</span>
+    </div>
+    <div class="stat-chip">
+      <strong><%= @active_count %></strong>
+      <span>Active Users</span>
+    </div>
+    <div class="stat-chip">
+      <strong><%= @verified_count %></strong>
+      <span>Verified Users</span>
+    </div>
+    <div class="stat-chip">
+      <strong><%= @event_count %></strong>
+      <span>Campus Events</span>
+    </div>
+  </div>
+
+  <div style="height: 18px;"></div>
+
+  <% if @students.any? %>
+    <div class="user-card-list">
+      <% @students.each do |student| %>
+        <div class="user-card">
+          <div>
+            <div class="user-card-title"><%= student.full_name.presence || "Pending onboarding" %></div>
+            <div class="user-card-meta">
+              <span><%= student.email %></span>
+              <span class="mini-pill"><%= student.major.presence || "No major yet" %></span>
+              <span class="mini-pill"><%= student.academic_year.presence || "Year -" %></span>
+              <span class="mini-pill"><%= student.semester.presence || "Semester -" %></span>
+              <% if student.last_active_at.present? %>
+                <span class="mini-pill">Active <%= time_ago_in_words(student.last_active_at) %> ago</span>
+              <% end %>
+              <% if student.verified? %>
+                <span class="mini-pill">Verified</span>
+              <% end %>
+            </div>
+          </div>
+
+          <div class="actions">
+            <%= link_to "View User", admin_user_path(student), class: "button secondary" %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="pagination-bar">
+      <div class="pagination-meta">
+        Showing <%= ((@students_page - 1) * Admin::CollegesController::STUDENTS_PER_PAGE) + 1 %> -
+        <%= [@students_page * Admin::CollegesController::STUDENTS_PER_PAGE, @student_count].min %>
+        of <%= @student_count %> onboarded users
+      </div>
+      <div class="pagination-actions">
+        <% if @students_page > 1 %>
+          <%= link_to "Previous", admin_college_path(@college, students_page: @students_page - 1), class: "button secondary" %>
+        <% end %>
+        <% if @students_page < @students_total_pages %>
+          <%= link_to "Next", admin_college_path(@college, students_page: @students_page + 1), class: "button secondary" %>
+        <% end %>
+      </div>
+    </div>
+  <% else %>
+    <div class="empty">No onboarded users are in this college lobby yet.</div>
+  <% end %>
+</div>

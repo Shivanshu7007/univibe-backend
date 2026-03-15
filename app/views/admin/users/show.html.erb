@@ -1,0 +1,87 @@
+<div class="panel">
+  <div class="page-actions">
+    <div class="actions">
+      <%= link_to "Edit", edit_admin_user_path(@user), class: "button secondary" %>
+      <%= button_to "Delete", admin_user_path(@user), method: :delete, data: { turbo_confirm: "Delete this user?" }, class: "button danger" %>
+    </div>
+  </div>
+
+  <div class="section-header">
+    <div>
+      <h2 class="section-title">User Details</h2>
+      <div class="section-copy">Full profile context for moderation, trust, and campus support decisions.</div>
+    </div>
+  </div>
+
+  <div class="stat-strip">
+    <div class="stat-chip">
+      <strong><%= @user.campus_posts.size %></strong>
+      <span>Posts</span>
+    </div>
+    <div class="stat-chip">
+      <strong><%= @user.created_events.size %></strong>
+      <span>Events</span>
+    </div>
+    <div class="stat-chip">
+      <strong><%= @user.sent_messages.size %></strong>
+      <span>Messages</span>
+    </div>
+  </div>
+
+  <div style="height: 18px;"></div>
+
+  <div class="detail-grid">
+    <div class="detail-block"><strong>Name</strong><%= @user.full_name.presence || "Pending onboarding" %></div>
+    <div class="detail-block"><strong>Email</strong><span class="mono"><%= @user.email %></span></div>
+    <div class="detail-block"><strong>College</strong><%= @user.university.name %></div>
+    <div class="detail-block"><strong>Role</strong><%= @user.role %></div>
+    <div class="detail-block"><strong>Age</strong><%= @user.age || "-" %></div>
+    <div class="detail-block"><strong>Major</strong><%= @user.major.presence || "-" %></div>
+    <div class="detail-block"><strong>Year</strong><%= @user.academic_year.presence || "-" %></div>
+    <div class="detail-block"><strong>Semester</strong><%= @user.semester.presence || "-" %></div>
+    <div class="detail-block"><strong>Created</strong><%= @user.created_at.strftime("%d %b %Y, %I:%M %p") %></div>
+    <div class="detail-block"><strong>Last Active</strong><%= @user.last_active_at&.strftime("%d %b %Y, %I:%M %p") || "-" %></div>
+  </div>
+
+  <div style="height: 18px;"></div>
+
+  <div class="detail-block">
+    <strong>Bio</strong>
+    <div><%= @user.bio.presence || "-" %></div>
+  </div>
+
+  <div style="height: 18px;"></div>
+
+  <div class="detail-grid">
+    <div class="detail-block">
+      <strong>Interests</strong>
+      <% if @user.interests.present? %>
+        <div class="pill-wrap">
+          <% @user.interests.each do |interest| %>
+            <span class="pill"><%= interest %></span>
+          <% end %>
+        </div>
+      <% else %>
+        <div>-</div>
+      <% end %>
+    </div>
+    <div class="detail-block">
+      <strong>Photos</strong>
+      <% photo_sources = [] %>
+      <% photo_sources << rails_blob_path(@user.profile_image, only_path: false) if @user.profile_image.attached? %>
+      <% photo_sources.concat(Array(@user.photo_urls).reject(&:blank?)) %>
+
+      <% if photo_sources.any? %>
+        <div class="photo-gallery">
+          <% photo_sources.uniq.each do |photo| %>
+            <div class="photo-card">
+              <%= image_tag photo, alt: "#{@user.full_name.presence || @user.email} photo" %>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="photo-empty">No photos uploaded yet.</div>
+      <% end %>
+    </div>
+  </div>
+</div>

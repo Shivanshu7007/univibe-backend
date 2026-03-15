@@ -1,0 +1,28 @@
+<div class="panel">
+  <h2 class="section-title">Campus Posts</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Author</th>
+        <th>Tag</th>
+        <th>Published</th>
+        <th>Body</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @posts.each do |post| %>
+        <tr>
+          <td><%= post.user.full_name %></td>
+          <td><span class="badge"><%= post.tag %></span></td>
+          <td><%= post.published_at.strftime("%d %b %Y, %I:%M %p") %></td>
+          <td><%= post.body %></td>
+          <td class="actions">
+            <%= link_to "View", admin_campus_post_path(post), class: "button secondary" %>
+            <%= link_to "Edit", edit_admin_campus_post_path(post), class: "button secondary" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

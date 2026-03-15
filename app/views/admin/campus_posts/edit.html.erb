@@ -1,0 +1,19 @@
+<div class="panel">
+  <h2 class="section-title">Edit Post</h2>
+
+  <% if @post.errors.any? %>
+    <div class="errors">
+      <strong>Post could not be updated.</strong>
+      <div><%= @post.errors.full_messages.to_sentence %></div>
+    </div>
+  <% end %>
+
+  <%= form_with model: [:admin, @post], local: true do |form| %>
+    <div class="field"><%= form.label :tag %><%= form.text_field :tag %></div>
+    <div class="field"><%= form.label :published_at %><%= form.datetime_local_field :published_at, value: @post.published_at&.strftime("%Y-%m-%dT%H:%M") %></div>
+    <div class="field"><%= form.label :likes_count %><%= form.number_field :likes_count, min: 0 %></div>
+    <div class="field"><%= form.label :comments_count %><%= form.number_field :comments_count, min: 0 %></div>
+    <div class="field"><%= form.label :body %><%= form.text_area :body %></div>
+    <%= form.submit "Save Post", class: "button" %>
+  <% end %>
+</div>

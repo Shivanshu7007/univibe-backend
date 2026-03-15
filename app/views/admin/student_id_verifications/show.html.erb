@@ -1,0 +1,67 @@
+<div class="panel">
+  <h2 class="section-title">Student ID Verification</h2>
+
+  <div class="detail-grid">
+    <div class="detail-block"><strong>Status</strong><%= @verification.status %></div>
+    <div class="detail-block"><strong>Student</strong><%= @verification.student_name.presence || @verification.user.full_name.presence || "-" %></div>
+    <div class="detail-block"><strong>DOB</strong><%= @verification.date_of_birth.presence || "-" %></div>
+    <div class="detail-block"><strong>Email</strong><span class="mono"><%= @verification.user.email %></span></div>
+    <div class="detail-block"><strong>Mapped College</strong><%= @verification.user.university.name %></div>
+    <div class="detail-block"><strong>Extracted College</strong><%= @verification.college_name.presence || "-" %></div>
+    <div class="detail-block"><strong>Course</strong><%= @verification.course_name.presence || "-" %></div>
+    <div class="detail-block"><strong>Program</strong><%= @verification.program_enrolled.presence || "-" %></div>
+    <div class="detail-block"><strong>Enrollment No</strong><%= @verification.enrollment_number.presence || "-" %></div>
+    <div class="detail-block"><strong>OCR Confidence</strong><%= @verification.ocr_confidence || "-" %></div>
+    <div class="detail-block"><strong>Fraud Score</strong><%= @verification.fraud_score %></div>
+    <div class="detail-block"><strong>Submitted</strong><%= @verification.submitted_at.strftime("%d %b %Y, %I:%M %p") %></div>
+    <div class="detail-block"><strong>Reviewed</strong><%= @verification.reviewed_at&.strftime("%d %b %Y, %I:%M %p") || "-" %></div>
+  </div>
+
+  <div style="height: 18px;"></div>
+  <div class="detail-block">
+    <strong>Fraud Signals</strong>
+    <div><%= @verification.fraud_signals.any? ? @verification.fraud_signals.join(", ") : "No automatic flags" %></div>
+  </div>
+
+  <div style="height: 18px;"></div>
+  <div class="detail-block">
+    <strong>Extracted Fields</strong>
+    <pre class="mono"><%= JSON.pretty_generate(@verification.extracted_fields) %></pre>
+  </div>
+
+  <% if @verification.id_card_image.attached? %>
+    <div style="height: 18px;"></div>
+    <div class="detail-block">
+      <strong>ID Card Image</strong>
+      <div style="margin: 12px 0;">
+        <%= image_tag rails_blob_path(@verification.id_card_image, disposition: "inline"), style: "max-width: 100%; max-height: 420px; border-radius: 18px; border: 1px solid rgba(255,255,255,0.08);" %>
+      </div>
+      <div><%= link_to "Open uploaded image", rails_blob_path(@verification.id_card_image, disposition: "inline"), class: "button secondary" %></div>
+    </div>
+  <% end %>
+
+  <% raw_text = @verification.extracted_fields.to_h["raw_text"].to_s %>
+  <% if raw_text.present? %>
+    <div style="height: 18px;"></div>
+    <div class="detail-block">
+      <strong>OCR Raw Text</strong>
+      <pre class="mono"><%= raw_text %></pre>
+    </div>
+  <% end %>
+
+  <div style="height: 24px;"></div>
+  <div class="panel" style="padding: 0; border: 0; background: transparent;">
+    <h3 class="section-title">Review Decision</h3>
+    <%= form_with model: [:admin, @verification], local: true do |form| %>
+      <div class="field">
+        <%= form.label :status %>
+        <%= form.select :status, StudentIdVerification::STATUSES.map { |value| [value.humanize, value] }, selected: @verification.status %>
+      </div>
+      <div class="field">
+        <%= form.label :review_notes %>
+        <%= form.text_area :review_notes, value: @verification.review_notes %>
+      </div>
+      <%= form.submit "Update Review", class: "button" %>
+    <% end %>
+  </div>
+</div>

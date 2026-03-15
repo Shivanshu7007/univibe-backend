@@ -1,0 +1,36 @@
+<div class="panel">
+  <div class="section-header">
+    <div>
+      <h2 class="section-title">Admin Users</h2>
+      <div class="section-copy">Founder-level admins and sub-admins who manage platform operations.</div>
+    </div>
+    <div class="actions">
+      <%= link_to "Create Admin User", new_admin_admin_user_path, class: "button" %>
+    </div>
+  </div>
+  <div class="table-shell">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Created</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @users.each do |user| %>
+          <tr>
+            <td>
+              <strong><%= link_to(user.full_name.presence || user.admin_role_label, admin_admin_user_path(user)) %></strong>
+              <div class="muted"><%= user.admin_scope_label %></div>
+            </td>
+            <td><%= user.email %></td>
+            <td><span class="badge"><%= user.admin_role_label %></span></td>
+            <td><%= user.created_at.strftime("%d %b %Y") %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

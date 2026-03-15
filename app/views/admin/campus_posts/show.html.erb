@@ -1,0 +1,24 @@
+<div class="panel">
+  <div class="page-actions">
+    <div class="actions">
+      <%= link_to "Edit", edit_admin_campus_post_path(@post), class: "button secondary" %>
+      <%= button_to "Delete", admin_campus_post_path(@post), method: :delete, data: { turbo_confirm: "Delete this post?" }, class: "button danger" %>
+    </div>
+  </div>
+
+  <h2 class="section-title">Post Details</h2>
+  <div class="detail-grid">
+    <div class="detail-block"><strong>Author</strong><%= @post.user.full_name.presence || @post.user.email %></div>
+    <div class="detail-block"><strong>College</strong><%= @post.user.university.name %></div>
+    <div class="detail-block"><strong>Tag</strong><%= @post.tag %></div>
+    <div class="detail-block"><strong>Published</strong><%= @post.published_at.strftime("%d %b %Y, %I:%M %p") %></div>
+    <div class="detail-block"><strong>Likes</strong><%= @post.likes_count %></div>
+    <div class="detail-block"><strong>Comments</strong><%= @post.comments_count %></div>
+  </div>
+
+  <div style="height: 18px;"></div>
+  <div class="detail-block">
+    <strong>Body</strong>
+    <div><%= simple_format(@post.body) %></div>
+  </div>
+</div>

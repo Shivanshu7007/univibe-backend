@@ -1,0 +1,31 @@
+<div class="panel">
+  <h2 class="section-title">Edit User</h2>
+
+  <% if @user.errors.any? %>
+    <div class="errors">
+      <strong>User could not be updated.</strong>
+      <div><%= @user.errors.full_messages.to_sentence %></div>
+    </div>
+  <% end %>
+
+  <%= form_with model: [:admin, @user], local: true do |form| %>
+    <div class="field">
+      <%= form.label :university_id, "College" %>
+      <%= form.select :university_id, @universities.map { |university| [university.name, university.id] } %>
+    </div>
+    <div class="field"><%= form.label :email %><%= form.email_field :email %></div>
+    <div class="field"><%= form.label :full_name %><%= form.text_field :full_name %></div>
+    <div class="field"><%= form.label :age %><%= form.number_field :age %></div>
+    <div class="field"><%= form.label :major %><%= form.text_field :major %></div>
+    <div class="field"><%= form.label :academic_year %><%= form.text_field :academic_year %></div>
+    <div class="field"><%= form.label :semester %><%= form.text_field :semester %></div>
+    <div class="field"><%= form.label :bio %><%= form.text_area :bio %></div>
+    <div class="field"><%= form.label :avatar_url %><%= form.url_field :avatar_url %></div>
+    <div class="field"><%= form.label :photo_urls, "Photo URLs (one per line)" %><%= form.text_area :photo_urls, value: @user.photo_urls.join("\n") %></div>
+    <div class="field"><%= form.label :interests, "Interests (comma separated)" %><%= form.text_area :interests, value: @user.interests.join(", ") %></div>
+    <div class="field"><%= form.label :role %><%= form.select :role, User.roles.keys %></div>
+    <div class="field"><%= form.label :trust_score %><%= form.number_field :trust_score, min: 0, max: 100 %></div>
+    <div class="field"><label><%= form.check_box :onboarding_completed %> Onboarding completed</label></div>
+    <%= form.submit "Save User", class: "button" %>
+  <% end %>
+</div>

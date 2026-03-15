@@ -1,0 +1,17 @@
+<div class="panel">
+  <h2 class="section-title">Edit Report</h2>
+
+  <% if @report.errors.any? %>
+    <div class="errors">
+      <strong>Report could not be updated.</strong>
+      <div><%= @report.errors.full_messages.to_sentence %></div>
+    </div>
+  <% end %>
+
+  <%= form_with model: [:admin, @report], local: true do |form| %>
+    <div class="field"><%= form.label :reason %><%= form.text_field :reason %></div>
+    <div class="field"><%= form.label :status %><%= form.select :status, Report::STATUSES %></div>
+    <div class="field"><%= form.label :notes %><%= form.text_area :notes %></div>
+    <%= form.submit "Save Report", class: "button" %>
+  <% end %>
+</div>

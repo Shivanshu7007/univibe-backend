@@ -1,0 +1,9 @@
+<div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto;padding:24px;">
+  <h2 style="margin:0 0 12px;color:#1a1635;">UniVibe Verification</h2>
+  <p style="color:#4b4b74;">Use this OTP to verify your campus account:</p>
+  <div style="margin:20px 0;padding:18px 22px;border-radius:16px;background:#f4ecff;font-size:32px;font-weight:700;letter-spacing:8px;color:#7c3aed;text-align:center;">
+    <%= @code %>
+  </div>
+  <p style="color:#4b4b74;">This code expires at <%= @expires_at.in_time_zone.strftime("%d %b %Y %I:%M %p %Z") %>.</p>
+  <p style="color:#8a86aa;font-size:13px;">If you did not request this code, you can ignore this email.</p>
+</div>

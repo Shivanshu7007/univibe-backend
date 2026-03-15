@@ -1,0 +1,216 @@
+<% if current_admin_user&.event_manager? %>
+  <div class="grid metrics">
+    <%= link_to admin_campus_events_path, class: "metric-card-link" do %>
+      <div class="panel">
+        <div class="metric-label">Campus events</div>
+        <div class="metric-value"><%= @metrics[:campus_events] %></div>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="panel">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Upcoming Events</h2>
+        <div class="section-copy">Create and monitor campus events you manage.</div>
+      </div>
+      <div class="actions">
+        <%= link_to "Create Event", new_admin_campus_event_path, class: "button" %>
+      </div>
+    </div>
+    <% if @recent_events.any? %>
+      <div class="table-shell">
+        <table>
+          <thead>
+            <tr>
+              <th>Event</th>
+              <th>Campus</th>
+              <th>When</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @recent_events.each do |event| %>
+              <tr>
+                <td>
+                  <strong><%= event.title %></strong>
+                  <div class="muted"><%= event.location %></div>
+                </td>
+                <td><%= event.university.name %></td>
+                <td><%= event.starts_at.strftime("%d %b %Y, %I:%M %p") %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <div class="empty">No campus events yet.</div>
+    <% end %>
+  </div>
+<% else %>
+<div class="grid metrics">
+  <% metric_links = {
+    universities: admin_colleges_path,
+    users: admin_users_path,
+    verified_users: admin_colleges_path,
+    campus_posts: admin_campus_posts_path,
+    campus_events: admin_campus_events_path,
+    reports: admin_reports_path
+  } %>
+  <% metric_labels = {
+    universities: "Colleges",
+    users: "Users",
+    verified_users: "Verified",
+    campus_posts: "Campus Posts",
+    campus_events: "Campus Events",
+    reports: "Reports"
+  } %>
+  <% @metrics.each do |key, value| %>
+    <% next if %w[matches conversations messages].include?(key.to_s) %>
+    <%= link_to(metric_links[key], class: "metric-card-link") do %>
+      <div class="panel">
+        <div class="metric-label"><%= metric_labels[key] || key.to_s.humanize %></div>
+        <div class="metric-value"><%= value %></div>
+      </div>
+    <% end %>
+  <% end %>
+</div>
+
+<div class="grid split">
+  <div class="panel">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Recent Users</h2>
+        <div class="section-copy">Newest signups and onboarding activity across campuses.</div>
+      </div>
+    </div>
+    <% if @recent_users.any? %>
+      <div class="table-shell">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Campus</th>
+              <th>Year</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @recent_users.each do |user| %>
+              <tr>
+                <td><strong><%= user.full_name.presence || "Pending onboarding" %></strong></td>
+                <td><%= user.email %></td>
+                <td><%= user.university.name %></td>
+                <td><%= user.academic_year.presence || "-" %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <div class="empty">No users yet.</div>
+    <% end %>
+  </div>
+
+  <div class="panel">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Open Reports</h2>
+        <div class="section-copy">Issues that still need moderation attention.</div>
+      </div>
+    </div>
+    <% if @open_reports.any? %>
+      <div class="table-shell">
+        <table>
+          <thead>
+            <tr>
+              <th>Reason</th>
+              <th>Reporter</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @open_reports.each do |report| %>
+              <tr>
+                <td><%= report.reason %></td>
+                <td><%= report.reporter.email %></td>
+                <td><span class="badge"><%= report.status %></span></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <div class="empty">No reports filed.</div>
+    <% end %>
+  </div>
+
+  <div class="panel">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Recent Posts</h2>
+        <div class="section-copy">Latest feed activity inside campus communities.</div>
+      </div>
+    </div>
+    <% if @recent_posts.any? %>
+      <div class="table-shell">
+        <table>
+          <thead>
+            <tr>
+              <th>Author</th>
+              <th>Tag</th>
+              <th>Post</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @recent_posts.each do |post| %>
+              <tr>
+                <td><%= post.user.full_name %></td>
+                <td><span class="badge"><%= post.tag %></span></td>
+                <td><%= truncate(post.body, length: 90) %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <div class="empty">No campus posts yet.</div>
+    <% end %>
+  </div>
+
+  <div class="panel">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Upcoming Events</h2>
+        <div class="section-copy">Admin-created events lined up across partner campuses.</div>
+      </div>
+    </div>
+    <% if @recent_events.any? %>
+      <div class="table-shell">
+        <table>
+          <thead>
+            <tr>
+              <th>Event</th>
+              <th>Creator</th>
+              <th>When</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @recent_events.each do |event| %>
+              <tr>
+                <td>
+                  <strong><%= event.title %></strong>
+                  <div class="muted"><%= event.location %></div>
+                </td>
+                <td><%= event.university.name %></td>
+                <td><%= event.starts_at.strftime("%d %b %Y, %I:%M %p") %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <div class="empty">No campus events yet.</div>
+    <% end %>
+  </div>
+</div>
+<% end %>

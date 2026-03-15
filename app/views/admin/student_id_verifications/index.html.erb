@@ -1,0 +1,34 @@
+<div class="panel">
+  <h2 class="section-title">Student ID Verifications</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Student</th>
+        <th>College</th>
+        <th>Status</th>
+        <th>Program</th>
+        <th>Flags</th>
+        <th>Submitted</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @verifications.each do |verification| %>
+        <tr>
+          <td>
+            <strong><%= verification.student_name.presence || verification.user.full_name.presence || verification.user.email %></strong>
+            <div class="muted"><%= verification.user.email %></div>
+          </td>
+          <td><%= verification.college_name.presence || verification.user.university.name %></td>
+          <td><span class="badge"><%= verification.status %></span></td>
+          <td><%= verification.program_enrolled.presence || verification.course_name.presence || "-" %></td>
+          <td><%= verification.fraud_signals.any? ? verification.fraud_signals.join(", ") : "Clean" %></td>
+          <td><%= verification.submitted_at.strftime("%d %b %Y, %I:%M %p") %></td>
+          <td class="actions">
+            <%= link_to "View", admin_student_id_verification_path(verification), class: "button secondary" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

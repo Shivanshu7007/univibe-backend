@@ -1,0 +1,40 @@
+<div class="panel">
+  <div class="page-actions">
+    <%= link_to "Create Event", new_admin_campus_event_path, class: "button" %>
+  </div>
+  <div class="section-header">
+    <div>
+      <h2 class="section-title">Campus Events</h2>
+      <div class="section-copy">Admin-curated event pipeline for every supported campus in the network.</div>
+    </div>
+  </div>
+  <div class="table-shell">
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>College</th>
+          <th>Category</th>
+          <th>Sub Category</th>
+          <th>Location</th>
+          <th>Starts</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @events.each do |event| %>
+          <tr>
+            <td>
+              <strong><%= event.title %></strong>
+              <div class="muted"><%= truncate(event.description, length: 90) %></div>
+            </td>
+            <td><%= event.university.name %></td>
+            <td><span class="badge"><%= event.category %></span></td>
+            <td><span class="badge"><%= event.sub_category %></span></td>
+            <td><%= event.location %></td>
+            <td><%= event.starts_at.strftime("%d %b %Y, %I:%M %p") %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

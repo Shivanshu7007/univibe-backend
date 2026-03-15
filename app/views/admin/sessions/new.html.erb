@@ -1,0 +1,28 @@
+<div class="card">
+  <div class="brand">
+    <div class="brand-mark">Uni<span>Vibe</span></div>
+    <div class="brand-copy">Campus Only Network</div>
+  </div>
+
+  <h1>Admin Sign In</h1>
+  <p>Use your admin user email and password to access the control panel.</p>
+
+  <% alert_message = flash.now[:alert].presence || flash[:alert].presence %>
+  <% if alert_message.present? %>
+    <div class="flash"><%= alert_message %></div>
+  <% end %>
+
+  <%= form_with url: admin_login_path, method: :post, local: true do |form| %>
+    <div class="field">
+      <%= form.label :email %>
+      <%= form.email_field :email, required: true, autofocus: true %>
+    </div>
+
+    <div class="field">
+      <%= form.label :password %>
+      <%= form.password_field :password, required: true %>
+    </div>
+
+    <%= form.submit "Sign In", class: "button" %>
+  <% end %>
+</div>

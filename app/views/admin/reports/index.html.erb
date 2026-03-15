@@ -1,0 +1,30 @@
+<div class="panel">
+  <h2 class="section-title">Reports</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Reason</th>
+        <th>Status</th>
+        <th>Reporter</th>
+        <th>Target</th>
+        <th>Notes</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @reports.each do |report| %>
+        <tr>
+          <td><%= report.reason %></td>
+          <td><span class="badge"><%= report.status %></span></td>
+          <td><%= report.reporter.email %></td>
+          <td><%= "#{report.reportable_type}##{report.reportable_id}" %></td>
+          <td><%= report.notes.presence || "-" %></td>
+          <td class="actions">
+            <%= link_to "View", admin_report_path(report), class: "button secondary" %>
+            <%= link_to "Edit", edit_admin_report_path(report), class: "button secondary" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

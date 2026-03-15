@@ -1,0 +1,66 @@
+<div class="panel">
+  <div class="section-header">
+    <div>
+      <h2 class="section-title">College Lobbies</h2>
+      <div class="section-copy">Browse every campus as its own lobby. Each pill gives you a quick read on student volume, verified accounts, and onboarded lobby users.</div>
+    </div>
+  </div>
+
+  <%= form_with url: admin_colleges_path, method: :get, local: true do |form| %>
+    <div class="field">
+      <%= form.label :q, "Search colleges" %>
+      <%= form.search_field :q, value: @query, placeholder: "Search Bennett, Amity, BBD, state or district" %>
+    </div>
+  <% end %>
+
+  <% if @colleges.any? %>
+    <div class="pill-grid">
+      <% @colleges.each do |college| %>
+        <%= link_to admin_college_path(college), class: "college-pill" do %>
+          <div class="college-pill-title"><%= college.name %></div>
+          <div class="college-pill-meta">
+            <%= [college.institution_type.presence || "College", college.district_name, college.state_name].compact_blank.join(" • ") %>
+          </div>
+
+          <div class="college-pill-stats">
+            <div class="college-pill-stat">
+              <strong><%= college.try(:students_count).to_i %></strong>
+              <span>Total Students</span>
+            </div>
+            <div class="college-pill-stat">
+              <strong><%= college.try(:verified_users_count).to_i %></strong>
+              <span>Verified Users</span>
+            </div>
+            <div class="college-pill-stat">
+              <strong><%= college.try(:lobby_users_count).to_i %></strong>
+              <span>Lobby Users</span>
+            </div>
+          </div>
+
+          <div class="college-pill-footer">
+            <span class="badge"><%= college.try(:lobby_users_count).to_i.positive? ? "Active Lobby" : "No Lobby Yet" %></span>
+            <span class="college-pill-link">Open Lobby</span>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+
+    <div class="pagination-bar">
+      <div class="pagination-meta">
+        Showing <%= ((@colleges_page - 1) * Admin::CollegesController::COLLEGES_PER_PAGE) + 1 %> -
+        <%= [@colleges_page * Admin::CollegesController::COLLEGES_PER_PAGE, @colleges_total].min %>
+        of <%= @colleges_total %> colleges
+      </div>
+      <div class="pagination-actions">
+        <% if @colleges_page > 1 %>
+          <%= link_to "Previous", admin_colleges_path(q: @query, page: @colleges_page - 1), class: "button secondary" %>
+        <% end %>
+        <% if @colleges_page < @colleges_total_pages %>
+          <%= link_to "Next", admin_colleges_path(q: @query, page: @colleges_page + 1), class: "button secondary" %>
+        <% end %>
+      </div>
+    </div>
+  <% else %>
+    <div class="empty">No colleges matched your search.</div>
+  <% end %>
+</div>

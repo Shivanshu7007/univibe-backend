@@ -1,0 +1,42 @@
+<div class="panel">
+  <div class="page-actions">
+    <div class="actions">
+      <%= link_to "Edit", edit_admin_admin_user_path(@user), class: "button secondary" %>
+      <%= button_to "Delete", admin_admin_user_path(@user), method: :delete, data: { turbo_confirm: "Delete this admin user?" }, class: "button danger" %>
+    </div>
+  </div>
+
+  <div class="section-header">
+    <div>
+      <h2 class="section-title">Admin Account</h2>
+      <div class="section-copy">Platform operator access for UniVibe backend management. This account is not part of student dating or campus onboarding.</div>
+    </div>
+  </div>
+
+  <div class="detail-grid">
+    <div class="detail-block">
+      <strong>Email</strong>
+      <span class="mono"><%= @user.email %></span>
+    </div>
+    <div class="detail-block">
+      <strong>Role</strong>
+      <%= @user.admin_role_label %>
+    </div>
+    <div class="detail-block">
+      <strong>Access Scope</strong>
+      <%= @user.admin_scope_label %>
+    </div>
+    <div class="detail-block">
+      <strong>Created</strong>
+      <%= @user.created_at.strftime("%d %b %Y, %I:%M %p") %>
+    </div>
+    <div class="detail-block">
+      <strong>Last Active</strong>
+      <%= @user.last_active_at&.strftime("%d %b %Y, %I:%M %p") || "-" %>
+    </div>
+    <div class="detail-block">
+      <strong>Events Created</strong>
+      <%= @user.created_events.count %>
+    </div>
+  </div>
+</div>

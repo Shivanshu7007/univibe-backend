@@ -1,0 +1,40 @@
+<div class="panel">
+  <div class="section-header">
+    <div>
+      <h2 class="section-title">Users</h2>
+      <div class="section-copy">Student profiles, onboarding quality, and campus identity details.</div>
+    </div>
+  </div>
+  <div class="table-shell">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Campus</th>
+          <th>Year</th>
+          <th>Semester</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @users.each do |user| %>
+          <tr>
+            <td>
+              <strong><%= user.full_name.presence || "Pending onboarding" %></strong>
+              <div class="muted"><%= user.major.presence || "No major yet" %></div>
+            </td>
+            <td><%= user.email %></td>
+            <td><%= user.university.name %></td>
+            <td><%= user.academic_year.presence || "-" %></td>
+            <td><%= user.semester.presence || "-" %></td>
+            <td class="actions">
+              <%= link_to "View", admin_user_path(user), class: "button secondary" %>
+              <%= link_to "Edit", edit_admin_user_path(user), class: "button secondary" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

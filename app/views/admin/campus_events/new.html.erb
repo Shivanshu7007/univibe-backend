@@ -1,0 +1,133 @@
+<div class="panel">
+  <h2 class="section-title">Create Campus Event</h2>
+
+  <% if @event.errors.any? %>
+    <div class="errors">
+      <strong>Event could not be created.</strong>
+      <div><%= @event.errors.full_messages.to_sentence %></div>
+    </div>
+  <% end %>
+
+  <%= form_with model: [:admin, @event], local: true do |form| %>
+    <div class="field">
+      <%= form.label :university_id, "College" %>
+      <%= form.hidden_field :university_id, id: "campus_event_university_id" %>
+      <input
+        id="college-search-input"
+        type="text"
+        placeholder="Search college by name, AISHE code, district, state..."
+        value="<%= @selected_university ? "#{@selected_university.name} (#{[@selected_university.district_name, @selected_university.state_name].compact.join(", ")})" : "" %>"
+        autocomplete="off"
+      />
+      <div id="college-search-results" class="search-results" hidden></div>
+    </div>
+
+    <div class="field">
+      <%= form.label :title %>
+      <%= form.text_field :title %>
+    </div>
+
+    <div class="field">
+      <%= form.label :category %>
+      <%= form.select :category, @category_options.keys.map { |value| [value.humanize, value] }, { prompt: "Select a category" }, id: "campus-event-category" %>
+    </div>
+
+    <div class="field">
+      <%= form.label :sub_category, "Sub Category" %>
+      <%= form.select :sub_category, [], { prompt: "Select a sub category" }, id: "campus-event-sub-category" %>
+    </div>
+
+    <div class="field">
+      <%= form.label :location %>
+      <%= form.text_field :location %>
+    </div>
+
+    <div class="field">
+      <%= form.label :starts_at, "Starts at" %>
+      <%= form.datetime_local_field :starts_at %>
+    </div>
+
+    <div class="field">
+      <%= form.label :ends_at, "Ends at" %>
+      <%= form.datetime_local_field :ends_at %>
+    </div>
+
+    <div class="field">
+      <%= form.label :description %>
+      <%= form.text_area :description %>
+    </div>
+
+    <%= form.submit "Create Event", class: "button" %>
+  <% end %>
+</div>
+
+<script>
+  (() => {
+    const categoryOptions = <%= raw(@category_options.to_json) %>;
+    const input = document.getElementById("college-search-input");
+    const hidden = document.getElementById("campus_event_university_id");
+    const results = document.getElementById("college-search-results");
+    const categorySelect = document.getElementById("campus-event-category");
+    const subCategorySelect = document.getElementById("campus-event-sub-category");
+    if (!input || !hidden || !results) return;
+
+    let timer = null;
+
+    const renderResults = (items) => {
+      if (!items.length) {
+        results.hidden = true;
+        results.innerHTML = "";
+        return;
+      }
+
+      results.innerHTML = items.map((item) => {
+        const meta = [item.aishe_code, item.institution_type, item.district_name, item.state_name].filter(Boolean).join(" · ");
+        return `
+          <button type="button" class="search-result" data-id="${item.id}" data-label="${item.name}">
+            ${item.name}
+            <small>${meta}</small>
+          </button>
+        `;
+      }).join("");
+      results.hidden = false;
+    };
+
+    input.addEventListener("input", () => {
+      hidden.value = "";
+      clearTimeout(timer);
+      const query = input.value.trim();
+
+      if (query.length < 2) {
+        renderResults([]);
+        return;
+      }
+
+      timer = setTimeout(async () => {
+        const response = await fetch(`/admin/campus_events/college_search?q=${encodeURIComponent(query)}`);
+        const items = await response.json();
+        renderResults(items);
+      }, 200);
+    });
+
+    results.addEventListener("click", (event) => {
+      const button = event.target.closest(".search-result");
+      if (!button) return;
+      hidden.value = button.dataset.id || "";
+      input.value = button.dataset.label || "";
+      renderResults([]);
+    });
+
+    const renderSubCategories = (category, selectedValue = "") => {
+      if (!subCategorySelect) return;
+      const options = categoryOptions[category] || [];
+      subCategorySelect.innerHTML = [`<option value="">Select a sub category</option>`]
+        .concat(options.map((value) => `<option value="${value}" ${value === selectedValue ? "selected" : ""}>${value.replaceAll("_", " ")}</option>`))
+        .join("");
+    };
+
+    if (categorySelect) {
+      categorySelect.addEventListener("change", () => renderSubCategories(categorySelect.value));
+      renderSubCategories(categorySelect.value, "<%= j(@event.sub_category.to_s) %>");
+    }
+  })();
+</script>

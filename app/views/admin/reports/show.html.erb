@@ -1,0 +1,48 @@
+<div class="panel">
+  <div class="page-actions">
+    <div class="actions">
+      <%= link_to "Edit", edit_admin_report_path(@report), class: "button secondary" %>
+      <%= button_to "Delete", admin_report_path(@report), method: :delete, data: { turbo_confirm: "Delete this report?" }, class: "button danger" %>
+    </div>
+  </div>
+
+  <h2 class="section-title">Report Details</h2>
+  <div class="detail-grid">
+    <div class="detail-block"><strong>Reason</strong><%= @report.reason %></div>
+    <div class="detail-block"><strong>Status</strong><%= @report.status %></div>
+    <div class="detail-block"><strong>Reporter</strong><%= @report.reporter.full_name.presence || @report.reporter.email %></div>
+    <div class="detail-block"><strong>Reporter Email</strong><span class="mono"><%= @report.reporter.email %></span></div>
+    <div class="detail-block"><strong>Target Type</strong><%= @report.reportable_type %></div>
+    <div class="detail-block"><strong>Target ID</strong><span class="mono"><%= @report.reportable_id %></span></div>
+    <div class="detail-block"><strong>Created</strong><%= @report.created_at.strftime("%d %b %Y, %I:%M %p") %></div>
+    <div class="detail-block"><strong>Updated</strong><%= @report.updated_at.strftime("%d %b %Y, %I:%M %p") %></div>
+  </div>
+
+  <div style="height: 18px;"></div>
+  <div class="detail-block">
+    <strong>Notes</strong>
+    <div><%= simple_format(@report.notes.presence || "-") %></div>
+  </div>
+
+  <div style="height: 18px;"></div>
+  <div class="detail-block">
+    <strong>Reported Object Details</strong>
+    <% case @report.reportable %>
+    <% when User %>
+      <div>Name: <%= @report.reportable.full_name.presence || "-" %></div>
+      <div>Email: <span class="mono"><%= @report.reportable.email %></span></div>
+      <div>College: <%= @report.reportable.university.name %></div>
+    <% when CampusPost %>
+      <div>Author: <%= @report.reportable.user.full_name.presence || @report.reportable.user.email %></div>
+      <div>Tag: <%= @report.reportable.tag %></div>
+      <div><%= simple_format(@report.reportable.body) %></div>
+    <% when CampusEvent %>
+      <div>Title: <%= @report.reportable.title %></div>
+      <div>College: <%= @report.reportable.university.name %></div>
+      <div>Location: <%= @report.reportable.location %></div>
+      <div><%= simple_format(@report.reportable.description) %></div>
+    <% else %>
+      <div>-</div>
+    <% end %>
+  </div>
+</div>
